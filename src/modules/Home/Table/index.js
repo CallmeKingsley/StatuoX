@@ -10,8 +10,9 @@ import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import { alpha } from '@mui/material/styles';
 import Divider from '@mui/material/Divider';
-
-
+import Legal from '../../Legal'
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
 export default function OrdersPage() {
   return (
      <Container  sx={{ py: { xs: 13, sm: 16 } }}>
@@ -29,7 +30,7 @@ export default function OrdersPage() {
                     <Grid size={{ xs: 12, lg: 6 }}>
                         <Stack gap={1} direction={{ xs: 'column', sm: 'row' }}>
                             <Options />
-                            <Selector />
+                            <Legal />
                         </Stack>
                     </Grid>
                 </Grid>

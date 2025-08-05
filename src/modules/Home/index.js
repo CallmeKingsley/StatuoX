@@ -8,13 +8,15 @@ import AppAppBar from '../../Common/Components/AppAppBar';
 import Table from './Table'
 import Selector from './Selector'
 import Footer from '../../Common/Components/Footer'
+
+
 export default function Homepage(props) {
   return (
     <AppTheme {...props}>
       <CssBaseline enableColorScheme />
       <AppAppBar navLocation = {'home'}  />
        <Table/>
-       <Footer/>
+       <Footer showSubscription ={true}/>
     </AppTheme>
   );
 }

@@ -87,9 +87,15 @@ export default function FAQ() {
               gutterBottom
               sx={{ maxWidth: { sm: '100%', md: '70%' } }}
             >
-              Absolutely! We offer a hassle-free return policy. If you&apos;re not
-              completely satisfied, you can return the product within [number of
-              days] days for a full refund or exchange.
+                Price (fixed or % change)<br />
+
+                Technical indicators (RSI, MACD, Bollinger, Volume)<br />
+
+                Whale movements (large wallet transfers)<br />
+
+                Market cap, dominance, or exchange volume <br />
+
+                Custom thresholds with logic (e.g., BTC {'>'} $60K and RSI{ '<'} 30) <br />
             </Typography>
           </AccordionDetails>
         </Accordion>

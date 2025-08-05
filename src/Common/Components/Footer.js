@@ -26,7 +26,7 @@ function Copyright() {
   );
 }
 
-export default function Footer() {
+export default function Footer(props) {
   return (
     <Container
       sx={{
@@ -158,6 +158,17 @@ export default function Footer() {
           </Link>
         </Box>
       </Box> */}
+      {props.showSubscription && <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ textAlign: 'center' }}
+            >
+            Add more cryptoCurrancy alerts by&nbsp;
+            <Link href="/payment" color="primary">
+                SUBSCRIBING
+            </Link>
+            .
+       </Typography>}
       <Box
         sx={{
           display: 'flex',

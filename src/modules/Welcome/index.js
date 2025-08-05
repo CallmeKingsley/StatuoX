@@ -65,16 +65,16 @@ export default function WelcomePage(props) {
       activeSection={activeSection}
       scrollToSection ={(id) => scrollToSection(id)} />
       <Hero id="hero" />
-      <div>
-        <Features id="features" />
+      <div> 
+        <Highlights id="highlights" />
         <Divider />
         <Testimonials  id="testimonials"/>
         <Divider />
-        <Highlights id="highlights" />
+        <Pricing id="features" />
         <Divider />
         <FAQ id="faq" />
         <Divider />
-        <Footer />
+        <Footer showSubscription ={false} />
       </div>
     </AppTheme>
   );
