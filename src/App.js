@@ -1,24 +1,36 @@
 import logo from './logo.svg';
 import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import WelcomePage from '../src/modules/Welcome'
+import HomePage from '../src/modules/Home'
+import SignUpPage from '../src/modules/Auth/SignUp'
+import SignInPage from '../src/modules/Auth/SignIn'
+import ChangePwPage from '../src/modules/Auth/ChangePw'
+import ForgetPage from '../src/modules/Auth/ForgetPw'
+import ProtectedRoute from './ProtectedRoute';
+import Payment from '../src/modules/Payments'
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<WelcomePage />} />
+        <Route path="/login" element={<SignInPage />} />
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/changePw" element={<ChangePwPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
+        <Route path="/payment" element={<Payment />} />
+        <Route path="/forgetPg" element={<ForgetPage />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <WelcomePage />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </Router>
   );
 }
 
