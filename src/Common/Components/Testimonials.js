@@ -15,42 +15,42 @@ const userTestimonials = [
     name: 'Remy Sharp',
     occupation: 'Senior Engineer',
     testimonial:
-      "Statuox is now my secret weapon. I set RSI and volume alerts, and it notifies me before the market reacts. The SMS alerts are lightning fast—saved me from a 15% drop last week!",
+      "Statuox is my secret weapon. I set RSI and volume alerts, and it notifies me before the market even reacts. The SMS alerts are incredibly fast — saved me from a 15% drop just last week!",
   },
   {
     avatar: <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />,
     name: 'Travis H',
     occupation: 'Day Trader',
     testimonial:
-      "I’ve used a dozen tools before, but CAT's whale tracking blew me away. I caught an ETH pump before it hit the charts. My audience loves it too!",
+      "I’ve tried dozens of tools, but CAT’s whale tracking truly stands out. I spotted an ETH pump before it hit the charts — and my audience was thrilled.",
   },
   {
-    avatar: <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />,
+    avatar: <Avatar alt="Cindy B" src="/static/images/avatar/3.jpg" />,
     name: 'Cindy B',
     occupation: 'Day Trader',
     testimonial:
-      'I don’t sit in front of TradingView all day. With Statuox App, I get price alerts to my phone and email while I’m at work. It’s peace of mind, honestly.',
+      'I don’t have time to watch TradingView all day. With the Statuox app, I get real-time price alerts on my phone and email — even while I’m working. Total peace of mind.',
   },
   {
-    avatar: <Avatar alt="Remy Sharp" src="/static/images/avatar/4.jpg" />,
+    avatar: <Avatar alt="Linda R" src="/static/images/avatar/4.jpg" />,
     name: 'Linda R',
     occupation: 'Crypto Enthusiast, London',
     testimonial:
-      "I just use it for basic price notifications and a few technical alerts. It’s super easy to use, even if you’re not a pro trader.",
+      "I mostly use it for basic price notifications and occasional technical alerts. It’s extremely easy to use, even if you’re not a professional trader.",
   },
   {
-    avatar: <Avatar alt="Travis Howard" src="/static/images/avatar/5.jpg" />,
+    avatar: <Avatar alt="Anuj P" src="/static/images/avatar/5.jpg" />,
     name: 'Anuj P.',
     occupation: 'Developer & Swing Trader',
     testimonial:
-      "I've tried other similar products, but this one stands out for its innovative features. It's clear that the makers put a lot of thought into creating a solution that truly addresses user needs.",
+      "I’ve used similar products, but this one stands out. The features are innovative, and it’s clear the creators really understand what users need.",
   },
   {
-    avatar: <Avatar alt="Cindy Baker" src="/static/images/avatar/6.jpg" />,
+    avatar: <Avatar alt="Chen L" src="/static/images/avatar/6.jpg" />,
     name: 'Chen L',
     occupation: 'Casual Investor, Singapore',
     testimonial:
-      "This is the first app I trust with real-time alerts. No delays, no BS. It’s built like a professional-grade tool, but super intuitive",
+      "This is the first app I truly trust for real-time alerts. No delays, no fluff. It’s built like a pro-level tool, but it’s incredibly intuitive.",
   },
 ];
 
@@ -118,12 +118,10 @@ export default function Testimonials() {
           gutterBottom
           sx={{ color: 'text.primary' }}
         >
-          Our Customers Testimonials
+          What Our Customers Are Saying
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-          See what our customers love about our products. Discover how we excel in
-          efficiency, durability, and satisfaction. Join us for quality, innovation,
-          and reliable support.
+          Trusted by professionals and casual investors alike — see how our real-time alerts empower smarter, faster decisions in volatile markets.
         </Typography>
       </Box>
       <Grid container spacing={2}>

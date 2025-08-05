@@ -1,194 +1,83 @@
-'use client';
-import * as React from 'react';
-import clsx from 'clsx';
-import { TransitionProps } from '@mui/material/transitions';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Collapse from '@mui/material/Collapse';
-import Typography from '@mui/material/Typography';
-import { RichTreeView } from '@mui/x-tree-view/RichTreeView';
-import { useTreeItem } from '@mui/x-tree-view/useTreeItem';
+import React, { useState } from 'react';
 import {
-  TreeItemContent,
-  TreeItemIconContainer,
-  TreeItemLabel,
-  TreeItemRoot,
-} from '@mui/x-tree-view/TreeItem';
-import { TreeItemIcon } from '@mui/x-tree-view/TreeItemIcon';
-import { TreeItemProvider } from '@mui/x-tree-view/TreeItemProvider';
-import { TreeViewBaseItem } from '@mui/x-tree-view/models';
-import { useTheme } from '@mui/material/styles';
+  Paper,
+  List,
+  ListItem,
+  ListItemText,
+  Checkbox,
+  Typography,
+  Box,
+  FormControlLabel,
+} from '@mui/material';
 
+const items = [
+  'Price Change',
+  'Percent Change',
+  'Periodic Change',
+  'Volume Change',
+  'Market Cap Charge',
+  'Custom Threehold Change'];
 
-const ITEMS = [
-  {
-    id: '1',
-    label: 'Website',
-    children: [
-      { id: '1.1', label: 'Home', color: 'green' },
-      { id: '1.2', label: 'Pricing', color: 'green' },
-      { id: '1.3', label: 'About us', color: 'green' },
-      {
-        id: '1.4',
-        label: 'Blog',
-        children: [
-          { id: '1.1.1', label: 'Announcements', color: 'blue' },
-          { id: '1.1.2', label: 'April lookahead', color: 'blue' },
-          { id: '1.1.3', label: "What's new", color: 'blue' },
-          { id: '1.1.4', label: 'Meet the team', color: 'blue' },
-        ],
-      },
-    ],
-  },
-  {
-    id: '2',
-    label: 'Store',
-    children: [
-      { id: '2.1', label: 'All products', color: 'green' },
-      {
-        id: '2.2',
-        label: 'Categories',
-        children: [
-          { id: '2.2.1', label: 'Gadgets', color: 'blue' },
-          { id: '2.2.2', label: 'Phones', color: 'blue' },
-          { id: '2.2.3', label: 'Wearables', color: 'blue' },
-        ],
-      },
-      { id: '2.3', label: 'Bestsellers', color: 'green' },
-      { id: '2.4', label: 'Sales', color: 'green' },
-    ],
-  },
-  { id: '4', label: 'Contact', color: 'blue' },
-  { id: '5', label: 'Help', color: 'blue' },
-];
+const ProductTree = () => {
+  const [selectedIndex, setSelectedIndex] = useState(0); // default: selection 6
 
-function DotIcon({ color }) {
-  return (
-    <Box sx={{ marginRight: 1, display: 'flex', alignItems: 'center' }}>
-      <svg width={6} height={6}>
-        <circle cx={3} cy={3} r={3} fill={color} />
-      </svg>
-    </Box>
-  );
-}
-
-function TransitionComponent(props) {
-  const { in: inProp, children, ...rest } = props;
-
-  return (
-    <Collapse
-      {...rest}
-      in={inProp}
-      timeout={300}
-      sx={{
-        '& .collapse-content': {
-          opacity: inProp ? 1 : 0,
-          transform: `translateY(${inProp ? 0 : 20}px)`,
-          transition: 'opacity 300ms ease, transform 300ms ease',
-        },
-      }}
-    >
-      <Box className="collapse-content">{children}</Box>
-    </Collapse>
-  );
-}
-
-
-
-function CustomLabel({ color, expandable, children, ...other }) {
-  const theme = useTheme();
-  const colors = {
-    blue: (theme.vars || theme).palette.primary.main,
-    green: (theme.vars || theme).palette.success.main,
+  const handleToggle = (index) => {
+    setSelectedIndex(index);
   };
 
-  const iconColor = color ? colors[color] : null;
   return (
-    <TreeItemLabel {...other} sx={{ display: 'flex', alignItems: 'center' }}>
-      {iconColor && <DotIcon color={iconColor} />}
-      <Typography className="labelText" variant="body2" sx={{ color: 'text.primary' }}>
-        {children}
-      </Typography>
-    </TreeItemLabel>
-  );
-}
-
-
-
-const CustomTreeItem = React.forwardRef(function CustomTreeItem(
-  props,
-  ref,
-) {
-  const { id, itemId, label, disabled, children, ...other } = props;
-
-  const {
-    getRootProps,
-    getContentProps,
-    getIconContainerProps,
-    getLabelProps,
-    getGroupTransitionProps,
-    status,
-    publicAPI,
-  } = useTreeItem({ id, itemId, children, label, disabled, rootRef: ref });
-
-  const item = publicAPI.getItem(itemId);
-  const color = item?.color;
-  return (
-    <TreeItemProvider id={id} itemId={itemId}>
-      <TreeItemRoot {...getRootProps(other)}>
-        <TreeItemContent
-          {...getContentProps({
-            className: clsx('content', {
-              expanded: status.expanded,
-              selected: status.selected,
-              focused: status.focused,
-              disabled: status.disabled,
-            }),
-          })}
-        >
-          {status.expandable && (
-            <TreeItemIconContainer {...getIconContainerProps()}>
-              <TreeItemIcon status={status} />
-            </TreeItemIconContainer>
-          )}
-
-          <CustomLabel {...getLabelProps({ color })} />
-        </TreeItemContent>
-        {children && (
-          <TransitionComponent {...getGroupTransitionProps({ className: 'groupTransition' })} />
-        )}
-      </TreeItemRoot>
-    </TreeItemProvider>
-  );
-});
-
-export default function CustomizedTreeView() {
-  return (
-    <Card
-      variant="outlined"
-      sx={{display: 'flex', flexDirection: 'column', gap: '8px', flexGrow: 1}}
+    <Paper
+      elevation={0}
+      sx={{
+        borderRadius: '16px',
+        padding: 2,
+        minWidth: 250,
+      }}
     >
-      <CardContent>
-        <Typography component="h2" variant="subtitle2">
-          Product tree
-        </Typography>
-        <RichTreeView
-          items={ITEMS}
-          aria-label="pages"
-          multiSelect
-          defaultExpandedItems={['1', '1.1']}
-          defaultSelectedItems={['1.1', '1.1.1']}
-          sx={{
-            m: '0 -8px',
-            pb: '8px',
-            height: 'fit-content',
-            flexGrow: 1,
-            overflowY: 'auto',
-          }}
-          slots={{ item: CustomTreeItem }}
-        />
-      </CardContent>
-    </Card>
+      <Typography
+        variant="h6"
+        gutterBottom
+        sx={{ fontWeight: 600, color: '#F06292' }}
+      >
+        {`🔔  Alert`}
+      </Typography>
+
+      <List>
+        {items.map((label, index) => (
+          <ListItem
+            key={label}
+            disablePadding
+            sx={{
+              borderRadius: 1,
+              '&:hover': {
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+              },
+              mb: 0.5,
+              px: 1,
+            }}
+            onClick={() => handleToggle(index)}
+          >
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={selectedIndex === index}
+                  onChange={() => handleToggle(index)}
+                  sx={{
+                    color: '#2196f3',
+                    '&.Mui-checked': {
+                      color: '#2196f3',
+                    },
+                  }}
+                />
+              }
+              label={<Typography sx={{ }}>{label}</Typography>}
+              sx={{ width: '100%', m: 0 }}
+            />
+          </ListItem>
+        ))}
+      </List>
+    </Paper>
   );
-}
+};
+
+export default ProductTree;

@@ -288,12 +288,12 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
               </Link>
               <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
                 <Button
-                  onClick={() => scrollToSection('faq')}
-                  variant={isActive('features') ? 'contained' : 'text'} // Highlight active button
+                  onClick={() =>  scrollToSection('highlights')}
+                  variant={isActive('highlights') ? 'contained' : 'text'} // Highlight active button
                   color="info"
                   size="small"
                 >
-                  Features
+                  Highlights
                 </Button>
                 <Button
                   onClick={() => scrollToSection('testimonials')}
@@ -302,14 +302,6 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
                   size="small"
                 >
                   Testimonials
-                </Button>
-                <Button
-                  onClick={() =>  scrollToSection('highlights')}
-                  variant={isActive('highlights') ? 'contained' : 'text'} // Highlight active button
-                  color="info"
-                  size="small"
-                >
-                  Highlights
                 </Button>
                 <Button
                   onClick={() => scrollToSection('faq')}
@@ -363,16 +355,12 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
                       <CloseRoundedIcon />
                     </IconButton>
                   </Box>
-
-                  <MenuItem onClick={() => {
-                    setOpen(false)
-                    scrollToSection('features')}}>Features</MenuItem>
-                  <MenuItem onClick={() => {
-                    setOpen(false)
-                    scrollToSection('testimonials')}}>Testimonials</MenuItem>
                   <MenuItem onClick={() =>{ 
                     setOpen(false)
                     scrollToSection('highlights')}}>Highlights</MenuItem>
+                  <MenuItem onClick={() => {
+                    setOpen(false)
+                    scrollToSection('testimonials')}}>Testimonials</MenuItem>
                   <MenuItem onClick={() => {
                     setOpen(false)
                     scrollToSection('faq')}}>FAQ</MenuItem>

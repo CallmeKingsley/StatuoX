@@ -6,30 +6,30 @@ import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import AutoFixHighRoundedIcon from '@mui/icons-material/AutoFixHighRounded';
-import ConstructionRoundedIcon from '@mui/icons-material/ConstructionRounded';
+import ConstructionRoundedIcon from '@mui/icons-material/NotificationsActive';
 import QueryStatsRoundedIcon from '@mui/icons-material/QueryStatsRounded';
-import SettingsSuggestRoundedIcon from '@mui/icons-material/SettingsSuggestRounded';
+import MarkEmailUnreadIcon from '@mui/icons-material/MarkEmailUnread';
 import SupportAgentRoundedIcon from '@mui/icons-material/SupportAgentRounded';
 import ThumbUpAltRoundedIcon from '@mui/icons-material/ThumbUpAltRounded';
 
 const items = [
   {
-    icon: <SettingsSuggestRoundedIcon />,
+    icon: <ConstructionRoundedIcon />,
     title: 'Text Message',
     description:
-      'Our product effortlessly adjusts to your needs, boosting efficiency and simplifying your tasks.',
+      'Receive instant SMS notifications when your selected cryptocurrencies hit your target. Stay updated in real time with every market move.',
   },
   {
-    icon: <ConstructionRoundedIcon />,
+    icon: <MarkEmailUnreadIcon />,
     title: 'Email',
     description:
-      'Experience unmatched durability that goes above and beyond with lasting investment.',
+      'Get detailed email alerts based on your personalized crypto tracking preferences — reliable, clear, and right to your inbox.',
   },
   {
     icon: <SupportAgentRoundedIcon />,
     title: 'Phone Call',
     description:
-      'Integrate our product into your routine with an intuitive and easy-to-use interface.',
+      'Prefer a voice alert? Our automated call service delivers real-time updates so you never miss important price changes.',
   }
 ];
 
@@ -63,9 +63,7 @@ export default function Highlights() {
             Our Product Highlights
           </Typography>
           <Typography variant="body1" sx={{ color: 'grey.400' }}>
-            Explore why our product stands out: adaptability, durability,
-            user-friendly design, and innovation. Enjoy reliable customer support and
-            precision in every detail.
+           Discover why our platform stands out: real-time performance, intuitive design, and unmatched reliability. Stay connected with smart alerts that fit your style.
           </Typography>
         </Box>
         <Grid container spacing={2}>
@@ -83,8 +81,10 @@ export default function Highlights() {
                   borderColor: 'hsla(220, 25%, 25%, 0.3)',
                   backgroundColor: 'grey.800',
                 }}
+
+                
               >
-                <Box sx={{ opacity: '50%' }}>{item.icon}</Box>
+                <Box sx={{ opacity: '50%', color: '#CFB53B' }}>{item.icon}</Box>
                 <div>
                   <Typography gutterBottom sx={{ fontWeight: 'medium' }}>
                     {item.title}

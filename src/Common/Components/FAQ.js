@@ -78,7 +78,7 @@ export default function FAQ() {
             id="panel2d-header"
           >
             <Typography component="span" variant="subtitle2">
-              Can I return the product if it doesn&apos;t meet my expectations?
+              What types of alerts can I create?
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
@@ -87,15 +87,14 @@ export default function FAQ() {
               gutterBottom
               sx={{ maxWidth: { sm: '100%', md: '70%' } }}
             >
-                Price (fixed or % change)<br />
-
-                Technical indicators (RSI, MACD, Bollinger, Volume)<br />
-
-                Whale movements (large wallet transfers)<br />
-
-                Market cap, dominance, or exchange volume <br />
-
-                Custom thresholds with logic (e.g., BTC {'>'} $60K and RSI{ '<'} 30) <br />
+              <ul>
+                <li>Price Change</li>
+                <li>Percent Change</li>
+                <li>Market Cap Change</li>
+                <li>Volume Change</li>
+                <li>Period Change</li>
+                <li>Custom thresholds with logic (e.g., BTC {'>'} $60K and RSI{ '<'} 30)</li>
+              </ul>
             </Typography>
           </AccordionDetails>
         </Accordion>
@@ -109,7 +108,7 @@ export default function FAQ() {
             id="panel3d-header"
           >
             <Typography component="span" variant="subtitle2">
-              What makes your product stand out from others in the market?
+              Can I integrate this with my trading bots or Discord group?
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
@@ -118,9 +117,7 @@ export default function FAQ() {
               gutterBottom
               sx={{ maxWidth: { sm: '100%', md: '70%' } }}
             >
-              Our product distinguishes itself through its adaptability, durability,
-              and innovative features. We prioritize user satisfaction and
-              continually strive to exceed expectations in every aspect.
+              Not currently but we are working on includes Webhook & API access so you can plug alerts into trading bots, Discord bots, Slack, or custom dashboards.
             </Typography>
           </AccordionDetails>
         </Accordion>
@@ -134,7 +131,7 @@ export default function FAQ() {
             id="panel4d-header"
           >
             <Typography component="span" variant="subtitle2">
-              Is there a warranty on the product, and what does it cover?
+              Can I cancel my subscription anytime?
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
@@ -143,10 +140,30 @@ export default function FAQ() {
               gutterBottom
               sx={{ maxWidth: { sm: '100%', md: '70%' } }}
             >
-              Yes, our product comes with a [length of warranty] warranty. It covers
-              defects in materials and workmanship. If you encounter any issues
-              covered by the warranty, please contact our customer support for
-              assistance.
+              Yes, you can cancel your subscription at any time through the app or your account dashboard. You'll retain access to premium features until the end of your billing cycle.
+            </Typography>
+          </AccordionDetails>
+        </Accordion>
+        <Accordion
+          expanded={expanded.includes('panel5')}
+          onChange={handleChange('panel5')}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls="panel5d-content"
+            id="panel5d-header"
+          >
+            <Typography component="span" variant="subtitle2">
+              Are alerts available on mobile?
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <Typography
+              variant="body2"
+              gutterBottom
+              sx={{ maxWidth: { sm: '100%', md: '70%' } }}
+            >
+              Yes! we have mobile apps for iOS and Android with push notifications. You can also receive alerts via SMS, email, Telegram, or Telephone call.
             </Typography>
           </AccordionDetails>
         </Accordion>

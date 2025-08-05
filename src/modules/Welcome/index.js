@@ -11,7 +11,7 @@ import Features from '../../Common/Components/Features';
 import Testimonials from '../../Common/Components/Testimonials';
 import FAQ from '../../Common/Components/FAQ';
 import Footer from '../../Common/Components/Footer';
-
+import Card from '../Card'
 export default function WelcomePage(props) {
 
   const [scrollY, setScrollY] = useState(0);
@@ -70,7 +70,7 @@ export default function WelcomePage(props) {
         <Divider />
         <Testimonials  id="testimonials"/>
         <Divider />
-        <Pricing id="features" />
+        <Pricing id="price" />
         <Divider />
         <FAQ id="faq" />
         <Divider />

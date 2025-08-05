@@ -17,9 +17,8 @@ const tiers = [
     title: 'Free',
     price: '0',
     description: [
-      '10 users included',
-      '2 GB of storage',
-      'Help center access',
+      '3 alerts',
+      'recieve 10 notification',
       'Email support',
     ],
     buttonText: 'Sign up for free',
@@ -27,34 +26,32 @@ const tiers = [
     buttonColor: 'primary',
   },
   {
-    title: 'Professional',
-    subheader: 'Recommended',
-    price: '15',
+    title: 'Premuim',
+    price: '15.99',
     description: [
-      '20 users included',
-      '10 GB of storage',
-      'Help center access',
-      'Priority email support',
-      'Dedicated team',
-      'Best deals',
+      '120 alerts',
+      'unlimted notification',
+      'Email support',
+      'Phone & email support',
     ],
     buttonText: 'Start now',
     buttonVariant: 'contained',
     buttonColor: 'secondary',
   },
   {
-    title: 'Enterprise',
-    price: '30',
+    title: 'Basic Plan',
+    subheader: 'Recommended',
+    price: '4.99',
     description: [
-      '50 users included',
-      '30 GB of storage',
-      'Help center access',
-      'Phone & email support',
+      '10 alerts',
+      'unlimted notification',
+      'Email support',
+      'Best deals',
     ],
-    buttonText: 'Contact us',
+    buttonText: 'Start now',
     buttonVariant: 'outlined',
     buttonColor: 'primary',
-  },
+  }
 ];
 
 export default function Pricing() {
@@ -83,13 +80,10 @@ export default function Pricing() {
           gutterBottom
           sx={{ color: 'text.primary' }}
         >
-          Pricing
+          Flexible Plan
         </Typography>
         <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-          Quickly build an effective pricing table for your potential customers with
-          this layout. <br />
-          It&apos;s built with default Material UI components with little
-          customization.
+         Choose a plan that works best for you
         </Typography>
       </Box>
       <Grid
@@ -110,7 +104,7 @@ export default function Pricing() {
                   flexDirection: 'column',
                   gap: 4,
                 },
-                tier.title === 'Professional' &&
+                tier.title === 'Premuim' &&
                   ((theme) => ({
                     border: 'none',
                     background:
@@ -134,15 +128,15 @@ export default function Pricing() {
                       alignItems: 'center',
                       gap: 2,
                     },
-                    tier.title === 'Professional'
-                      ? { color: 'grey.100' }
+                    tier.title === 'Premuim'
+                      ? { color: '#CFB53B' }
                       : { color: '' },
                   ]}
                 >
                   <Typography component="h3" variant="h6">
                     {tier.title}
                   </Typography>
-                  {tier.title === 'Professional' && (
+                  {tier.title === 'Premuim' && (
                     <Chip icon={<AutoAwesomeIcon />} label={tier.subheader} />
                   )}
                 </Box>
@@ -152,7 +146,7 @@ export default function Pricing() {
                       display: 'flex',
                       alignItems: 'baseline',
                     },
-                    tier.title === 'Professional'
+                    tier.title === 'Premuim'
                       ? { color: 'grey.50' }
                       : { color: null },
                   ]}
@@ -175,7 +169,7 @@ export default function Pricing() {
                         {
                           width: 20,
                         },
-                        tier.title === 'Professional'
+                        tier.title === 'Premuim'
                           ? { color: 'primary.light' }
                           : { color: 'primary.main' },
                       ]}
@@ -184,7 +178,7 @@ export default function Pricing() {
                       variant="subtitle2"
                       component={'span'}
                       sx={[
-                        tier.title === 'Professional'
+                        tier.title === 'Premuim'
                           ? { color: 'grey.50' }
                           : { color: null },
                       ]}

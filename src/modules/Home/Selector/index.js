@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
-import Selector from '../../../Common/Components/Selector'
+import Selector from '../../../Common/Components/Selection'
 import Options from '../../../Common/Components/Options'
 import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
