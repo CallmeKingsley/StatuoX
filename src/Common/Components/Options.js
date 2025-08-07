@@ -15,13 +15,14 @@ const items = [
   'Percent Change',
   'Periodic Change',
   'Volume Change',
-  'Market Cap Charge',
-  'Custom Threehold Change'];
+  'Market Cap Charge'];
 
-const ProductTree = () => {
+const ProductTree = (props) => {
   const [selectedIndex, setSelectedIndex] = useState(0); // default: selection 6
 
   const handleToggle = (index) => {
+    console.log(index)
+    props.alertSelected(index)
     setSelectedIndex(index);
   };
 
@@ -63,6 +64,7 @@ const ProductTree = () => {
                   checked={selectedIndex === index}
                   onChange={() => handleToggle(index)}
                   sx={{
+                    border: 'red',
                     color: '#2196f3',
                     '&.Mui-checked': {
                       color: '#2196f3',
@@ -70,7 +72,7 @@ const ProductTree = () => {
                   }}
                 />
               }
-              label={<Typography sx={{ }}>{label}</Typography>}
+              label={<Typography >{label}</Typography>}
               sx={{ width: '100%', m: 0 }}
             />
           </ListItem>

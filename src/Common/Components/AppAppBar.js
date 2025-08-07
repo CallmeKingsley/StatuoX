@@ -79,10 +79,8 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
               <Button onClick={() => NavigateTo('login')} color="primary" variant="contained" size="small">
                 Sign in
               </Button>
-              <ColorModeIconDropdown />
             </Box>
             <Box sx={{ display: { xs: 'flex', md: 'none' }, gap: 1 }}>
-              <ColorModeIconDropdown size="medium" />
               <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
                 <MenuIcon />
               </IconButton>
@@ -153,10 +151,8 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
               <Button onClick={() => NavigateTo('signup')} color="primary" variant="contained" size="small">
                 Sign up
               </Button>
-              <ColorModeIconDropdown />
             </Box>
             <Box sx={{ display: { xs: 'flex', md: 'none' }, gap: 1 }}>
-              <ColorModeIconDropdown size="medium" />
               <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
                 <MenuIcon />
               </IconButton>
@@ -213,7 +209,9 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
         <Container maxWidth="lg">
           <StyledToolbar variant="dense" disableGutters>
             <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center', px: 0 }}>
-              <Sitemark />
+              <Link variant='button'>
+                <Sitemark />
+              </Link>
             </Box>
             <Box
               sx={{
@@ -225,10 +223,8 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
               <Button onClick={() => NavigateTo('')} color="primary" variant="contained" size="small">
                 Log out
               </Button>
-              <ColorModeIconDropdown />
             </Box>
             <Box sx={{ display: { xs: 'flex', md: 'none' }, gap: 1 }}>
-              <ColorModeIconDropdown size="medium" />
               <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
                 <MenuIcon />
               </IconButton>
@@ -327,10 +323,8 @@ export default function AppAppBar({ scrollY, activeSection, scrollToSection, nav
               <Button onClick={() => NavigateTo('signup')} color="primary" variant="contained" size="small">
               Sign up
               </Button>
-              <ColorModeIconDropdown />
             </Box>
             <Box sx={{ display: { xs: 'flex', md: 'none' }, gap: 1 }}>
-              <ColorModeIconDropdown size="medium" />
               <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
                 <MenuIcon />
               </IconButton>

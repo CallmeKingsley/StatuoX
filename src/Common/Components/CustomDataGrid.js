@@ -5,6 +5,7 @@ export default function CustomDataGrid(props) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <DataGrid
+        localeText={{ noRowsLabel: "No alerts available" }}
         {...props}
         getRowClassName={(params) => (params.indexRelativeToCurrentPage % 2 === 0 ? 'even' : 'odd')}
         initialState={{
