@@ -54,12 +54,14 @@ const tiers = [
   }
 ];
 
-export default function Pricing() {
+export default function Pricing(props) {
+  console.log(props)
+  var screensize = props.navLocation == 'PaymentScreen' ? { xs: 14, sm: 22 } : { xs: 4, sm: 12 }
   return (
     <Container
       id="pricing"
       sx={{
-        pt: { xs: 4, sm: 12 },
+        pt: screensize,
         pb: { xs: 8, sm: 16 },
         position: 'relative',
         display: 'flex',

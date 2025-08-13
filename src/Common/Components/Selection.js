@@ -157,7 +157,7 @@ export default function PriceAlertForm(props) {
             renderInput={(params) => <TextField {...params} variant="outlined" />}
             sx={{ minWidth: 250 }}
           />
-          <Typography>as soon as</Typography>
+          <Typography>as soon as the price of </Typography>
           <Autocomplete
             size="small"
             options={coinOptions}
@@ -177,7 +177,7 @@ export default function PriceAlertForm(props) {
             renderInput={(params) => <TextField {...params} variant="outlined" />}
             sx={{ minWidth: 240 }}
           />
-          <Typography>the percent of</Typography>
+          <Typography>by</Typography>
           <TextField
             size="small"
             placeholder="0.00"
@@ -185,6 +185,7 @@ export default function PriceAlertForm(props) {
             onChange={(e) => setPrice(e.target.value)}
             inputProps={{ style: { color: '#0f0' } }}
           />
+           <Typography>percent within the last</Typography>
         </Box>
 
         <Box display="flex" alignItems="center" gap={1} flexWrap="wrap" mb={3}>
@@ -247,7 +248,7 @@ export default function PriceAlertForm(props) {
             renderInput={(params) => <TextField {...params} variant="outlined" />}
             sx={{ minWidth: 250 }}
           />
-          <Typography>as soon as</Typography>
+          <Typography>every</Typography>
           <Autocomplete
             size="small"
             options={coinOptions}
@@ -259,22 +260,9 @@ export default function PriceAlertForm(props) {
         </Box>
 
         <Box display="flex" alignItems="center" gap={1} flexWrap="wrap" mb={2}>
-          <Autocomplete
-            size="small"
-            options={directionOptions}
-            value={direction}
-            onChange={(e, newValue) => setDirection(newValue)}
-            renderInput={(params) => <TextField {...params} variant="outlined" />}
-            sx={{ minWidth: 240 }}
-          />
-          <Typography>the target of</Typography>
-          <TextField
-            size="small"
-            placeholder="0.00"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            inputProps={{ style: { color: '#0f0' } }}
-          />
+        
+          <Typography>with the current of </Typography>
+      
         </Box>
 
         <Box display="flex" alignItems="center" gap={1} flexWrap="wrap" mb={3}>
@@ -286,12 +274,21 @@ export default function PriceAlertForm(props) {
             renderInput={(params) => <TextField {...params} variant="outlined" />}
             sx={{ minWidth: 280 }}
           />
-          <Typography>on</Typography>
+          <Typography>in</Typography>
           <Autocomplete
             size="small"
             options={exchangeOptions}
             value={exchange}
             onChange={(e, newValue) => setExchange(newValue)}
+            renderInput={(params) => <TextField {...params} variant="outlined" />}
+            sx={{ minWidth: 280 }}
+          />
+           <Typography>on</Typography>
+           <Autocomplete
+            size="small"
+            options={currencyOptions}
+            value={currency}
+            onChange={(e, newValue) => setCurrency(newValue)}
             renderInput={(params) => <TextField {...params} variant="outlined" />}
             sx={{ minWidth: 280 }}
           />

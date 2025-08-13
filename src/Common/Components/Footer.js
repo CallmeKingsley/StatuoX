@@ -177,13 +177,13 @@ export default function Footer(props) {
         }}
       >
         <div>
-          <Link color="text.secondary" variant="body2" href="#">
+          <Link href ='/legal' color="text.secondary" variant="body2" >
             Privacy Policy
           </Link>
           <Typography sx={{ display: 'inline', mx: 0.5, opacity: 0.5 }}>
             &nbsp;•&nbsp;
           </Typography>
-          <Link color="text.secondary" variant="body2" href="#">
+          <Link href ='/legal' color="text.secondary" variant="body2" >
             Terms of Service
           </Link>
           <Copyright />

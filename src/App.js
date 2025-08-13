@@ -9,6 +9,7 @@ import ChangePwPage from '../src/modules/Auth/ChangePw'
 import ForgetPage from '../src/modules/Auth/ForgetPw'
 import ProtectedRoute from './ProtectedRoute';
 import Payment from '../src/modules/Payments'
+import Legal from '../src/modules/Legal'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/signup" element={<SignUpPage />} />
         <Route path="/payment" element={<Payment />} />
         <Route path="/forgetPg" element={<ForgetPage />} />
+        <Route path="/legal" element={<Legal />} />
         <Route
           path="/dashboard"
           element={

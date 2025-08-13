@@ -70,7 +70,7 @@ export default function WelcomePage(props) {
         <Divider />
         <Testimonials  id="testimonials"/>
         <Divider />
-        <Pricing id="price" />
+        <Pricing id="price" navLocation ={'WelcomeScreen'} />
         <Divider />
         <FAQ id="faq" />
         <Divider />

@@ -46,27 +46,27 @@ export default function FAQ() {
           expanded={expanded.includes('panel1')}
           onChange={handleChange('panel1')}
         >
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            aria-controls="panel1d-content"
-            id="panel1d-header"
+        <AccordionSummary
+          expandIcon={<ExpandMoreIcon />}
+          aria-controls="panel1d-content"
+          id="panel1d-header"
+        >
+          <Typography component="span" variant="subtitle2">
+            How do I contact customer support if I have a question or issue?
+          </Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          <Typography
+            variant="body2"
+            gutterBottom
+            sx={{ maxWidth: { sm: '100%', md: '70%' } }}
           >
-            <Typography component="span" variant="subtitle2">
-              How do I contact customer support if I have a question or issue?
-            </Typography>
-          </AccordionSummary>
-          <AccordionDetails>
-            <Typography
-              variant="body2"
-              gutterBottom
-              sx={{ maxWidth: { sm: '100%', md: '70%' } }}
-            >
-              You can reach our customer support team by emailing&nbsp;
-              <Link href="mailto:support@email.com">support@email.com</Link>
-              &nbsp;or calling our toll-free number. We&apos;re here to assist you
-              promptly.
-            </Typography>
-          </AccordionDetails>
+            You can reach our customer support team by emailing&nbsp;
+            <Link href="mailto:support@email.com">support@email.com</Link>
+            &nbsp;or calling our toll-free number. We&apos;re here to assist you
+            promptly.
+          </Typography>
+        </AccordionDetails>
         </Accordion>
         <Accordion
           expanded={expanded.includes('panel2')}
@@ -82,20 +82,20 @@ export default function FAQ() {
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <Typography
-              variant="body2"
-              gutterBottom
-              sx={{ maxWidth: { sm: '100%', md: '70%' } }}
-            >
-              <ul>
-                <li>Price Change</li>
-                <li>Percent Change</li>
-                <li>Market Cap Change</li>
-                <li>Volume Change</li>
-                <li>Period Change</li>
-                <li>Custom thresholds with logic (e.g., BTC {'>'} $60K and RSI{ '<'} 30)</li>
-              </ul>
-            </Typography>
+             <Box component="ul" sx={{ pl: 2, m: 0 }}>
+              {[
+                'Price Change',
+                'Percent Change',
+                'Market Cap Change',
+                'Volume Change',
+                'Period Change',
+                'Custom thresholds with logic (e.g., BTC > $60K and RSI < 30)',
+              ].map((text, idx) => (
+                <Box component="li" key={idx} sx={{ mb: 0.5 }}>
+                  {text}
+                </Box>
+              ))}
+            </Box>
           </AccordionDetails>
         </Accordion>
         <Accordion
